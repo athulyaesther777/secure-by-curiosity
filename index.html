@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Secure by Curiosity</title>
+<meta name="claude:search" content="Personal website and newsletter home about post-quantum cryptography and cyber security, with a quantum-safe check: list the encryption you use, see what a quantum computer could break and get a to-do order. White editorial layout with serif headings and a large timeline of how long each item must stay protected, in navy and blue. Also called a PQC readiness checker or crypto inventory.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--tint:#F2F6FA;--ink:#0C2340;--soft:#4A5D76;--line:#D5DFEA;--blue:#1F5AA8;--deep:#163F78;--mid:#A9C4E4;--edge:#AEBFD2;--pale:#A9C4E4}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}h1,h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;letter-spacing:-.015em}h1{font-size:clamp(34px,4.6vw,50px);line-height:1.1}h2{font-size:clamp(26px,3.2vw,34px);line-height:1.2}h3{font-size:17px;line-height:1.35;letter-spacing:-.01em}
+p{margin:10px 0;max-width:66ch;color:var(--soft)}a{color:var(--blue);text-underline-offset:3px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1120px;margin:auto}.tint{background:var(--tint);border-block:1px solid var(--line)}
+button,input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--edge);border-radius:4px;min-height:44px;padding:9px 12px;width:100%}
+button,.btn{width:auto;cursor:pointer;font-weight:500}button:hover{background:var(--tint)}button:disabled{opacity:.5;cursor:default}
+.btn,.acts .main{display:inline-block;background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:4px;padding:10px 18px;text-decoration:none;font-weight:500}.btn:hover,.acts .main:hover{background:var(--deep)}
+.btn.alt{background:#fff;color:var(--ink);border-color:var(--edge)}.btn.alt:hover{background:var(--tint)}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:clamp(18px,2.4vw,26px)}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}.small,.hint{font-size:14px;color:var(--soft)}
+.links,.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{font-size:13px;font-weight:500;padding:3px 10px;border-radius:3px;border:1px solid var(--line);color:var(--soft);background:#fff;white-space:nowrap}.pill.h{background:var(--blue);border-color:var(--blue);color:#fff}.pill.k{background:var(--pale);border-color:var(--pale);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{background:#fff;border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}.nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;min-height:66px}
+.nav b{font-weight:600;margin-right:auto;display:flex;align-items:center;gap:10px;padding:10px 0}.nav a{color:var(--soft);text-decoration:none;padding:10px 0;font-size:15px}.nav a:hover{color:var(--blue)}
+.hero h1{max-width:17em}.hero .lead{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:16px 40px;align-items:end}.hero .lead p{font-size:19px;margin:16px 0 0}.hero .links{margin:0}.span{margin-top:clamp(30px,4vw,52px);border-top:2px solid var(--ink);padding-top:16px}.span figcaption{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;font-size:14px;color:var(--soft)}.span figcaption b{color:var(--ink);font-weight:600;font-size:16px}.plot{position:relative;margin-top:44px;padding-bottom:34px}.ln{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center;height:52px;font-size:15px}.ln div{position:relative;height:20px;background:var(--tint)}.ln i{position:absolute;inset:0 auto 0 0;background:var(--mid)}.ln i.o{background:var(--blue)}.ln em{position:absolute;top:-2px;font-style:normal;font-size:14px;font-weight:500;padding-left:8px;color:var(--ink);white-space:nowrap}.ax{position:absolute;inset:-26px 0 0 206px;pointer-events:none}.ax span{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);font-size:13px;color:var(--soft)}.ax span small{position:absolute;bottom:0;left:-1px;transform:translateX(-50%);font-size:13px;background:#fff;padding:0 3px}.ax .t{border-left:2px solid var(--ink)}.ax .t small{font-weight:600;color:var(--ink)}.ax .t u{position:absolute;top:0;left:8px;white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:500;line-height:1}@media(max-width:700px){.hero .lead{grid-template-columns:minmax(0,1fr)}.ln{display:block;height:auto;margin-bottom:16px}.ln div{margin-top:4px}.ax{left:0}.ax .y2028{display:none}.ln span{position:relative;z-index:1;background:#fff;padding-right:6px}}@media(min-width:860px){.nav{position:sticky;top:0;z-index:2}}@media(max-width:760px){.nav b{width:100%}.nav .in{gap:0 20px;padding-bottom:6px}}
+</style>
+<header class="nav"><nav class="in" aria-label="Main"><b><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M0 5h30M0 13h30M0 21h30" stroke="#A9C4E4" stroke-width="2"/><path d="M0 5h22M0 13h12M0 21h17" stroke="#1F5AA8" stroke-width="4"/><path d="M18 0v26" stroke="#0C2340" stroke-width="2"/></svg>Secure by Curiosity</b><a href="#check">Quantum check</a><a href="#read">Article</a><a href="#newsletter">Newsletter</a><a href="#about">About</a></nav></header>
+<section class="band" style="padding-bottom:clamp(30px,4vw,56px)"><div class="in hero">
+<h1>Some of your data will outlive the encryption protecting it</h1>
+<div class="lead"><p>A large enough quantum computer could break much of today's encryption. This free check shows what you should change first. It takes about two minutes, and nothing you type leaves your browser.</p>
+<div class="links"><a class="btn" href="#check">Start the check</a></div></div>
+<figure class="span" style="margin-inline:0;margin-bottom:0"><figcaption><b>How long each item must stay protected</b><span>Examples until you add your own</span></figcaption><div class="plot"><div class="ax" id="ax"></div><div id="plot"></div></div></figure>
+</div></section>
+<main>
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;margin:28px 0 18px;align-items:start}
+label{display:block;font-weight:500;font-size:15px;margin:16px 0 6px}form label:first-child{margin-top:0}.two{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+details{margin-top:18px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:500;font-size:15px;padding:14px 0 4px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sum div{font-size:14px;color:var(--soft);line-height:1.35}.sum b{display:block;font-size:32px;font-weight:600;line-height:1.2;color:var(--ink)}.sum .h b{color:var(--blue)}
+.row{border-top:1px solid var(--line);padding:18px 0}.row p{margin:4px 0 0;font-size:15px}.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.top h3{flex:1 1 140px}
+.quiet{border:0;background:none;color:var(--soft);font-size:14px;font-weight:400;padding:6px;text-decoration:underline;text-underline-offset:3px}
+.bar{position:relative;height:8px;background:var(--line);border-radius:0;margin:14px 0 12px}.bar i{position:absolute;inset:0 auto 0 0;border-radius:0;background:var(--deep)}.bar.h i{background:var(--blue)}.bar.k i{background:var(--mid)}.bar u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="check"><div class="in">
+<h2>Quantum-safe check</h2><p>Add each place you rely on encryption. The examples are samples: remove them and add your own.</p>
+<div class="tool"><div class="card"><form id="f">
+<label for="name">What is being protected?</label><input id="name" maxlength="60" placeholder="Company website" required>
+<label for="alg">Which algorithm does it use?</label><select id="alg"></select>
+<div class="two"><div><label for="life">Years it must stay secret or trusted</label><input id="life" type="number" min="0" max="50" value="10" required></div>
+<div><label for="mig">Years needed to change it</label><input id="mig" type="number" min="0" max="20" value="2" required></div></div>
+<div class="acts"><button class="main" id="add">Add to my list</button><button type="button" id="undo">Undo</button></div>
+<details><summary>Not sure what you use? Paste text</summary>
+<p class="hint">Paste settings or certificate details from a system you own or are allowed to check. The page looks for algorithm names. Never paste private keys or passwords.</p>
+<label for="paste">Settings text</label><textarea id="paste" rows="5" placeholder="Public Key Algorithm: rsaEncryption&#10;Server Temp Key: X25519"></textarea>
+<div class="acts"><button type="button" id="scan">Find algorithms</button></div></details>
+<p class="hint" id="msg" role="status"></p>
+</form></div>
+<div class="card"><div class="sum" id="sum" aria-live="polite"></div>
+<p class="small">Each bar runs from this year to the year your protection must last until, counting the time needed to change it. The upright line marks 2035.</p>
+<div id="list"></div>
+<div class="acts"><button type="button" id="copy">Copy my report</button><button type="button" id="ex">Load examples</button><button type="button" id="clear">Clear list</button></div></div></div>
+<p class="small" style="max-width:90ch">2035 is the UK target for finishing the move to post-quantum cryptography. It is a planning date, not a prediction of when a quantum computer will arrive. This is a learning tool, not professional security advice. It does not scan or contact any website.</p>
+</div></section>
+<style>
+.read{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,6vw,84px);margin-top:18px;align-items:start}.read article h3{margin-top:28px;font-size:19px}.read article p{font-size:17px}
+.steps{list-style:none;margin:16px 0 0;padding:0}.steps li{border-left:2px solid var(--mid);padding:0 0 20px 18px;color:var(--soft);font-size:15px}.steps li:last-child{padding-bottom:0}.steps b{display:block;color:var(--ink);font-weight:600;font-size:20px;line-height:1.2;margin-bottom:4px}
+@media(max-width:760px){.read{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="read"><div class="in"><h2>Why encryption has to change before quantum computers arrive</h2>
+<div class="read"><article>
+<p>When you open your bank's website, your browser and the bank agree on a secret key. Most of the time they use maths that ordinary computers cannot undo in any useful time: RSA, or elliptic curves.</p>
+<p>A large enough quantum computer could undo that maths. In 1994 Peter Shor showed how. Nobody has built a machine big enough to do it yet, so why act now?</p>
+<h3>Because data can be stolen today and read later</h3>
+<p>An attacker can record encrypted traffic now, store it, and wait. This is called "harvest now, decrypt later". It hardly matters for a password you change next month. It matters a lot for medical records, legal files or anything that must stay private for decades.</p>
+<h3>The replacements already exist</h3>
+<p>In August 2024 the US standards body NIST published three post-quantum standards. ML-KEM is for agreeing keys. ML-DSA and SLH-DSA are for digital signatures. They run on normal computers and are built on problems, such as finding short paths through a huge grid of points, that no known quantum method solves efficiently.</p>
+<h3>Not everything breaks</h3>
+<p>AES and SHA-256 are far less affected. The urgent job is replacing public-key algorithms, and the first step is simply knowing where you use them. That is what the check on this page is for.</p>
+</article>
+<aside class="card"><h3>UK target dates</h3><ol class="steps"><li><b>2028</b>Find where you use encryption and write a first plan.</li><li><b>2031</b>Move your most important systems.</li><li><b>2035</b>Finish moving everything.</li></ol>
+<p class="small" style="margin-top:20px">Read the originals: <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">NCSC timelines</a>, <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">204</a> and <a href="https://csrc.nist.gov/pubs/fips/205/final">205</a>.</p></aside></div></div></section>
+<style>
+.iss{list-style:none;padding:0;margin:28px 0 0;border-bottom:1px solid var(--edge)}.iss li{border-top:1px solid var(--edge);padding:18px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px}.iss h3{font-size:19px}.iss p{margin:0}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,84px)}
+.dark{background:var(--ink);color:#fff}.dark p{color:#D5DFEA}.dark .btn.alt{background:none;color:#fff;border-color:var(--mid)}.foot{background:var(--ink);border-top:1px solid #2B4263;padding:26px max(5vw,16px)}.foot .in{color:var(--mid);font-size:14px}
+@media(max-width:700px){.iss li,.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="newsletter"><div class="in"><h2>One cyber security idea a month, explained simply</h2>
+<p>The newsletter will go out on LinkedIn. Each topic will also become a video on my YouTube channel, PyAI Hub.</p>
+<ol class="iss"><li><h3>Why encryption has to change</h3><p>The first issue. You can read it above.</p></li><li><h3>From data analysis to cyber security</h3><p>Coming up: what surprised me when I changed direction.</p></li><li><h3>What is Cross-Site Scripting?</h3><p>Coming up: how it works, and how developers stop it.</p></li><li><h3>How one flaw reached so many devices</h3><p>Coming up: the story of Ripple20.</p></li></ol>
+<div class="links"><a class="btn" href="https://www.linkedin.com/in/athulya-b-vijay-b65740220/">Follow on LinkedIn</a></div></div></section>
+<section class="band dark" id="about"><div class="in about"><div><h2>Athulya Bethel Vijay</h2>
+<p>I'm studying for an MSc in Cyber Security at Ulster University in Belfast, after a degree in computer science and an internship in AI engineering.</p>
+<p>I'm most interested in post-quantum cryptography, and I'm looking for a cyber security internship in the UK or remote.</p>
+<div class="links"><a class="btn alt" href="https://github.com/athulyaesther777">GitHub</a><a class="btn alt" href="https://athulyaesther777.github.io/portfolio_/">Portfolio</a></div></div>
+<div><h3>Privacy and fair use</h3><p>Your list stays in this browser. There are no accounts, cookies, adverts or trackers of mine here.</p><p>Only check systems you own or have permission to check. Testing someone else's system without permission can be against the law.</p><p>This is a personal student project. It is not run or endorsed by Ulster University, the NCSC or NIST.</p></div></div></section>
+</main>
+<footer class="foot"><div class="in">© 2026 Athulya Bethel Vijay · Secure by Curiosity</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),Y=new Date().getFullYear(),END=Y+40;
+// status: q = breakable by a quantum computer, s = safe against known quantum attacks, w = weak today
+const A={
+rsakx:['RSA, for exchanging keys','q','ML-KEM (FIPS 203), usually combined with X25519'],
+ecdh:['ECDH or X25519, for exchanging keys','q','ML-KEM (FIPS 203), usually combined with X25519'],
+dh:['Diffie-Hellman (DH), for exchanging keys','q','ML-KEM (FIPS 203), usually combined with X25519'],
+rsasig:['RSA, for signatures and certificates','q','ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)'],
+ecdsa:['ECDSA, for signatures and certificates','q','ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)'],
+eddsa:['Ed25519, for signatures','q','ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)'],
+hybrid:['X25519 + ML-KEM hybrid','s'],mlkem:['ML-KEM (Kyber)','s'],mldsa:['ML-DSA (Dilithium)','s'],slhdsa:['SLH-DSA (SPHINCS+)','s'],
+aes:['AES-128, AES-256 or ChaCha20','s'],sha2:['SHA-256 or stronger','s'],
+old:['SHA-1, MD5, RC4, DES, 3DES or RSA-1024','w','AES-256, SHA-256 or a post-quantum algorithm, depending on the job']};
+const EX=[['Company website','ecdh',10,2],['Patient records backup link','rsakx',25,3],['Website certificate','ecdsa',1,1],['Encrypted laptop disks','aes',8,1]];
+const KEY='sbc-check-v1';let list,past=[];
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const judge=([n,a,l,m])=>{const[lab,s,fix]=A[a],end=Y+l+m;
+if(s=='w')return{r:0,c:'h',v:'Replace now',t:`${lab} is weak today, without a quantum computer. Move to ${fix}.`,end};
+if(s=='s')return{r:3,c:'k',v:'No quantum change needed',t:`No known quantum attack breaks ${lab} in practice. Keep it up to date.`,end};
+return end>=2035?{r:1,c:'h',v:'Change first',t:`Must last until ${end}, past the 2035 target. Plan a move to ${fix}.`,end}:{r:2,c:'',v:'Plan the change',t:`A quantum computer could break this, but it only has to last until ${end}. Next step: ${fix}.`,end}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(list))}catch{}};
+const pct=y=>Math.max(2,Math.min(100,(y-Y)/(END-Y)*100));
+function draw(){
+const rs=list.map((x,i)=>({x,i,...judge(x)})).sort((a,b)=>a.r-b.r||b.end-a.end),n=c=>rs.filter(c).length;
+const sm=$('sum');sm.replaceChildren();
+for(const[k,t,c]of[[n(r=>r.r<2),'to change first','h'],[n(r=>r.r==2),'to plan',''],[n(r=>r.r==3),'fine for now','k']]){const d=h('div',c);d.append(h('b','',k),t);sm.append(d)}
+const L=$('list');L.replaceChildren();
+if(!rs.length)L.append(h('p','row','Your list is empty. Add your first item, or load the examples.'));
+for(const r of rs){const d=h('div','row'),b=h('div','bar '+r.c),i=h('i'),u=h('u'),x=h('button','quiet','Remove'),q=h('span','pill '+r.c,r.v),w=h('div','top');
+i.style.width=pct(r.end)+'%';u.style.left=pct(2035)+'%';b.append(i,u);b.setAttribute('role','img');b.setAttribute('aria-label',`Must last until ${r.end}`);
+x.type='button';x.setAttribute('aria-label','Remove '+r.x[0]);x.onclick=()=>change(list.filter((_,j)=>j!=r.i));
+w.append(h('h3','',r.x[0]),q,x);d.append(w,h('p','alg',A[r.x[1]][0]),b,h('p','',r.t));L.append(d)}
+const P=$('plot');P.replaceChildren();
+for(const r of rs.slice(0,5)){const d=h('div','ln'),t=h('div'),i=h('i',r.r<2?'o':''),e=h('em','',r.end);i.style.width=pct(r.end)+'%';const far=pct(r.end)>82;e.style.left=far?'auto':pct(r.end)+'%';if(far){e.style.right='6px';e.style.color='#fff'}t.append(i,e);d.append(h('span','',r.x[0]),t);P.append(d)}
+$('ax').innerHTML=[2028,2031,2035,2045,2055].filter(y=>y>Y).map(y=>`<span class="y${y} ${y==2035?'t':''}" style="left:${pct(y)}%">${y==2035?'<u>UK target to finish switching</u>':''}<small>${y}</small></span>`).join('');
+$('undo').disabled=!past.length}
+function change(n){past.push(list);list=n;save();draw()}
+const say=t=>$('msg').textContent=t;
+for(const k in A){const o=h('option','',A[k][0]);o.value=k;$('alg').append(o)}
+$('alg').value='ecdh';
+$('f').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim();if(!n)return;
+change([...list,[n,$('alg').value,Math.min(50,Math.max(0,+$('life').value||0)),Math.min(20,Math.max(0,+$('mig').value||0))]]);$('name').value='';say('Added '+n+'.')};
+$('undo').onclick=()=>{if(past.length){list=past.pop();save();draw();say('Undone.')}};
+$('ex').onclick=()=>change(EX);$('clear').onclick=()=>change([]);
+function find(t){const f=new Set(),T=t.replace(/x25519[\s_+-]*(ml-?kem|kyber)[\s_-]*\d*|(ml-?kem|kyber)[\s_-]*\d*[\s_+-]*x25519/gi,()=>(f.add('hybrid'),' '));
+const R=[['mlkem',/ml-?kem|kyber/i],['mldsa',/ml-?dsa|dilithium/i],['slhdsa',/slh-?dsa|sphincs/i],['ecdsa',/ecdsa|id-ecpublickey/i],['eddsa',/ed25519|ed448|eddsa/i],['ecdh',/ecdhe?(?![a-z])|x25519|x448|curve25519/i],['dh',/(^|[^a-z])dhe?(?![a-z])|diffie-?hellman/im],['rsakx',/TLS_RSA_WITH|kx=rsa/i],['rsasig',/rsaencryption|withrsa|ssh-rsa|rsa-sha2|rsa[_-]pss|_RSA_WITH(?<!TLS_RSA_WITH)|au=rsa|rsa public|public-key: \(\d+/i],['aes',/aes|chacha20/i],['sha2',/sha-?(256|384|512)/i],['old',/3des|des-cbc|rc4|md5|sha-?1(?!\d)|1024 bit/i]];
+for(const[k,r]of R)if(r.test(T))f.add(k);return[...f]}
+$('scan').onclick=()=>{const t=$('paste').value;if(/PRIVATE KEY/.test(t)){$('paste').value='';return say('That looked like a private key, so I cleared the box. Never paste private keys anywhere.')}
+const f=find(t);if(!f.length)return say('No algorithm names found. Try the algorithm list above.');
+change([...list,...f.map(k=>['Found in pasted text',k,+$('life').value||0,+$('mig').value||0])]);say(`Added ${f.length} found in your text. Check each one.`)};
+$('copy').onclick=async()=>{const t='My quantum-safe check\n\n'+list.map(x=>({x,...judge(x)})).sort((a,b)=>a.r-b.r||b.end-a.end).map(r=>`${r.x[0]} (${A[r.x[1]][0]})\n${r.v}: ${r.t}`).join('\n\n')+'\n\nA learning tool, not professional security advice.';
+try{await navigator.clipboard.writeText(t);say('Report copied.')}catch{say('Copying was blocked by the browser.')}};
+const ok=l=>Array.isArray(l)&&l.every(x=>Array.isArray(x)&&typeof x[0]=='string'&&A[x[1]]&&x[2]>=0&&x[3]>=0);
+const F=['name','alg','life','mig','paste'],H=window.claude?.hot;
+H?.snapshot?.(()=>({list,f:F.map(i=>/PRIVATE KEY/.test($(i).value)?'':$(i).value)}));
+const start=d=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}list=ok(d?.list)?d.list:ok(s)?s:EX;d?.f?.forEach((v,i)=>$(F[i]).value=v);draw()};
+H?.ready?H.ready(start):start(H?.data);
+}
+</script>
+</body></html>
